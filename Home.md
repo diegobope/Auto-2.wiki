@@ -76,11 +76,13 @@ void loop()
     Wire.write(0);                
     Wire.endTransmission(); 
   }
+
   else{
     Wire.beginTransmission(4); 
     Wire.write(1);                
     Wire.endTransmission(); 
   }
+
   delay(1000); 
 }
 
