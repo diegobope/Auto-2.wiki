@@ -1,3 +1,6 @@
+# Integrantes
+## Juan Carlos Rubio y Diego Bonilla 
+
 # Diagrama de actividades
 ![diagrama_actividades drawio](https://user-images.githubusercontent.com/48213229/169152758-a74a2055-c1c8-4761-a980-87f187e7c074.png)
 
@@ -11,11 +14,14 @@ La conexión(i2c) se realizo basándose en el siguiente codigo: https://www.tink
 Este Arduino es el encargado de recibir los datos que envía el Slave, en este caso, si recibe 1 el LED se enciende y si recibe 0 el LED se apaga. El 1 significa que la temperatura es mayor a 30° y 0 significa que la temperatura es menor a 30°.
 
 ## Código del Maestro
+![image](https://user-images.githubusercontent.com/48213229/169170796-85516a9e-7fbf-4eaa-9a74-c63e409ccc36.png)
+
 
 # Esclavo
 Este Arduino se encarga de enviar los datos al maestro, mediante analogRead este analiza la temperatura que devuelve el sensor y luego la transforma a grados Celsius(°C). Si la variable que almacena este dato es menor a 30 comienza una trasmisión a través del canal 4 y envía un 0 para que así termine la transmisión. Por el contrario si la variable es mayor a 30 comienza una trasmisión mediante el mismo canal pero esta vez se envía un 1 para que el master encienda el LED, todo esto sucede cada segundo. 
 
 ## Código del Esclavo
+![image](https://user-images.githubusercontent.com/48213229/169170809-aea464e7-df81-4c2f-b4b6-5ef25750ae79.png)
 
 
 
