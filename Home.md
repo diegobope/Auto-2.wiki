@@ -14,9 +14,29 @@ La conexión(i2c) se realizo basándose en el siguiente codigo: https://www.tink
 Este Arduino es el encargado de recibir los datos que envía el Slave, en este caso, si recibe 1 el LED se enciende y si recibe 0 el LED se apaga. El 1 significa que la temperatura es mayor a 30° y 0 significa que la temperatura es menor a 30°.
 
 ## Código del Maestro
-![image](https://user-images.githubusercontent.com/48213229/169170796-85516a9e-7fbf-4eaa-9a74-c63e409ccc36.png)
+#include <Wire.h>
 
+int led=13;
+  
+void setup()
+{
+  Wire.begin(4);                
+  Wire.onReceive(receiveEvent); 
+  Serial.begin(9600);
+  pinMode(led,OUTPUT);
+}
 
+void loop()
+{
+  delay(100);
+}
+
+void receiveEvent(int howMany)
+{
+  int x = Wire.read();    
+  Serial.println(x); 
+  digitalWrite(led,x);
+}
 # Esclavo
 Este Arduino se encarga de enviar los datos al maestro, mediante analogRead este analiza la temperatura que devuelve el sensor y luego la transforma a grados Celsius(°C). Si la variable que almacena este dato es menor a 30 comienza una trasmisión a través del canal 4 y envía un 0 para que así termine la transmisión. Por el contrario si la variable es mayor a 30 comienza una trasmisión mediante el mismo canal pero esta vez se envía un 1 para que el master encienda el LED, todo esto sucede cada segundo. 
 
